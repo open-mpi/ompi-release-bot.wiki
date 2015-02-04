@@ -13,6 +13,7 @@ This PR fixes problem XYZ.
 
 milestone:v1.8.5
 label:bug
+label:enhancement
 assign: @jsquyres
 ```
 
