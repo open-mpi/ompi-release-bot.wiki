@@ -2,7 +2,9 @@
 
 The OMPIBot is a script that will allow any user who is part of the Open MPI Github organization to set/unset labels, set/unset milestones, and assign/unassign users on Github issues/pull requests.
 
-This is specifically useful on the ompi-release repository, where only the Release Managers have write access to that repo.  That is, Github only allows those with write access to a repository to set/unset labels, set/unset milestones, and assign/unassign users to issues/pull requests.  With the OMPIBot, you can put special tokens in the text of an issue, pull request, or comment, and the OMPIBot will perform these actions for you.
+This is specifically useful on the ompi-release repository, where only the Release Managers have write access to that repo.  That is, Github only allows those with write access to a repository to set/unset labels, set/unset milestones, and assign/unassign users to issues/pull requests.  
+
+With the OMPIBot, you can put special tokens in the text of an issue, pull request, or comment, and the OMPIBot will perform these actions for you.
 
 # Example
 
