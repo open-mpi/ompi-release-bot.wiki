@@ -26,6 +26,8 @@ Then the OMPIBot will set the "v1.8.5" milestone, put the labels "bug" and "enha
 Please either make an issue/pull request on this ompi-release-bot repo, or comment on an existing issue and try out the OMPIBot.  Once everyone likes the OMPIBot (enough), we'll deploy it on the ompi-release repo.
 
 * Try it: [ompi-release-bot issues](https://github.com/open-mpi/ompi-release-bot/issues)
+  * [Labels defined on this repo](https://github.com/open-mpi/ompi-release-bot/labels)
+  * [Milestones defined on this repo](https://github.com/open-mpi/ompi-release-bot/milestones)
 * Try it: [ompi-release-bot pull requests](https://github.com/open-mpi/ompi-release-bot/pulls)
 
 # Short version
