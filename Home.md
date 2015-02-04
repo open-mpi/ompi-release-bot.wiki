@@ -18,6 +18,13 @@ assign: @jsquyres
 
 Then the OMPIBot will set the "v1.8.5" milestone, put the label "bug", on it, and assign it to user jsquyres.
 
+# Please try it!
+
+Please either make an issue/pull request on this ompi-release-bot repo, or comment on an existing issue and try out the OMPIBot.  Once everyone likes the OMPIBot (enough), we'll deploy it on the ompi-release repo.
+
+* Try it: [ompi-release-bot issues](https://github.com/open-mpi/ompi-release-bot/issues)
+* Try it: [ompi-release-bot pull requests](https://github.com/open-mpi/ompi-release-bot/pulls)
+
 # Short version
 
 Here's the tokens that OMPIBot recognizes:
@@ -26,10 +33,8 @@ Here's the tokens that OMPIBot recognizes:
    * `:+1:` is a synonym for "label:reviewed"
 * `nolabel:LABEL` unassigns the label "LABEL" from the issue
    * `:-1:` is a synonym for "nolabel:reviewed"
-
 * `milestone:MILESTONE` assigns the milestone "MILESTONE" to the issue
 * `nomilestone:` unassigns the currently-assigned milestone from the issue
-
 * `assign:USER` assigns the user USER to the issue.
   * You can also use the form `assign:@USER`.
   * You can also use the form `assign: @USER` (note the extra space!), which allows for Github auto-completion.
