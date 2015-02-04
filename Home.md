@@ -1,0 +1,57 @@
+# Summary
+
+The OMPIBot is a script that will allow any user who is part of the Open MPI Github organization to set/unset labels, set/unset milestones, and assign/unassign users on Github issues/pull requests.
+
+This is specifically useful on the ompi-release repository, where only the Release Managers have write access to that repo.  That is, Github only allows those with write access to a repository to set/unset labels, set/unset milestones, and assign/unassign users to issues/pull requests.  With the OMPIBot, you can put special tokens in the text of an issue, pull request, or comment, and the OMPIBot will perform these actions for you.
+
+# Example
+
+For example, if you file a PR with the following initial text:
+
+```
+This PR fixes problem XYZ.
+
+milestone:v1.8.5
+label:bug
+assign: @jsquyres
+```
+
+Then the OMPIBot will set the "v1.8.5" milestone, put the label "bug", on it, and assign it to user jsquyres.
+
+# Short version
+
+Here's the tokens that OMPIBot recognizes:
+
+* `label:LABEL` assigns the label "LABEL" to the issue
+   * `:+1:` is a synonym for "label:reviewed"
+* `nolabel:LABEL` unassigns the label "LABEL" from the issue
+   * `:-1:` is a synonym for "nolabel:reviewed"
+
+* `milestone:MILESTONE` assigns the milestone "MILESTONE" to the issue
+* `nomilestone:` unassigns the currently-assigned milestone from the issue
+
+* `assign:USER` assigns the user USER to the issue.
+  * You can also use the form `assign:@USER`.
+  * You can also use the form `assign: @USER` (note the extra space!), which allows for Github auto-completion.
+* `unassign:` unassigns the currently-assigned user from the issue
+
+# More detail
+
+Special cases:
+
+* You can list multiple tokens in a single issue/PR/comment.  E.g., `label:bug label:documentation milestone:v1.8.5`.
+* Tokens don't have to be on their own line, but they do have to be whitespace delimited (whitespace does include newlines and beginning/end of string).
+  * E.g., `Please assign label:foo.` will attempt to assign the label `foo.` (note the period), NOT the label `foo`
+* You can assign multiple labels to a single issue.
+* You can only assign a single milestone to an issue.
+  * You can assign milestone X and then later assign milestone Y; OMPIBot is smart enough to unassign X before assigning Y.
+* You can only assign a single user to an issue.
+  * You can assign user A and then later assign user B; OMPIBot is smart enough to unassign A before assigning B.
+* You cannot list milestones or labels that include spaces (someone can add this feature in the future if they care enough).  For OMPI's purposes, we're going to s/ /-/g in all of OMPI's milestones and labels.
+* If something goes wrong, the OMPIBot will add a comment to the issue explaining the error.
+  * E.g., if you specify a label that does not exist
+  * Or if you specify a milestone that does not exist
+  * Or if you specify a user that cannot be assigned to the issue
+* Label, milestone, and username matching is all case-insensitive
+  * E.g., "label:Reviewed" is equivalent to "label:reviewed" (regardless of whether the actual Github label is actually "reviewed", "Reviewed", or even "REVIEWED").
+* The OMPIBot typically reacts to each submission within a few seconds.  If more than 5 minutes goes by and the OMPIBot doesn't act, let @jsquyres and @ggouaillardet know.
