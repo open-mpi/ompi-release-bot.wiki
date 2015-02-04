@@ -19,7 +19,7 @@ label:enhancement
 assign: @jsquyres
 ```
 
-Then the OMPIBot will set the "v1.8.5" milestone, put the label "bug", on it, and assign it to user jsquyres.
+Then the OMPIBot will set the "v1.8.5" milestone, put the labels "bug" and "enhancement" on it, and assign it to user jsquyres.
 
 # Please try it!
 
