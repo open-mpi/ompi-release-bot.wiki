@@ -45,9 +45,8 @@ Here's the tokens that OMPIBot recognizes:
 
 # More detail
 
-Special cases:
-
 * You can list multiple tokens in a single issue/PR/comment.  E.g., `label:bug label:documentation milestone:v1.8.5`.
+* Except for the `assign: @USER` form, do not put whitespace between the colon and the following token (e.g., label, milestone, or user).
 * Tokens don't have to be on their own line, but they do have to be whitespace delimited (whitespace does include newlines and beginning/end of string).
   * E.g., `Please assign label:foo.` will attempt to assign the label `foo.` (note the period), NOT the label `foo`
 * You can assign multiple labels to a single issue.
