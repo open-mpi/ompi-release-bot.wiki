@@ -13,10 +13,10 @@ For example, if you file a PR with the following initial text:
 ```
 This PR fixes problem XYZ.
 
-milestone:v1.8.5
-label:bug
-label:enhancement
-assign: @jsquyres
+bot:milestone:v1.8.5
+bot:label:bug
+bot:label:enhancement
+bot:assign: @jsquyres
 ```
 
 Then the OMPIBot will set the "v1.8.5" milestone, put the labels "bug" and "enhancement" on it, and assign it to user jsquyres.
@@ -62,5 +62,5 @@ Here's the tokens that OMPIBot recognizes:
   * Or if you specify a milestone that does not exist
   * Or if you specify a user that cannot be assigned to the issue
 * Label, milestone, and username matching is all case-insensitive
-  * E.g., "bot:label:Reviewed" is equivalent to "bot:label:reviewed" (regardless of whether the actual Github label is actually "reviewed", "Reviewed", or even "REVIEWED").
+  * E.g., `bot:label:Reviewed` is equivalent to `bot:label:reviewed` (regardless of whether the actual Github label is actually `reviewed`, `Reviewed`, or even `REVIEWED`).
 * The OMPIBot typically reacts to each submission within a few seconds.  If more than 5 minutes goes by and the OMPIBot doesn't act, let @jsquyres and @ggouaillardet know.
