@@ -34,23 +34,23 @@ Please either make an issue/pull request on this ompi-release-bot repo, or comme
 
 Here's the tokens that OMPIBot recognizes:
 
-* `label:LABEL` assigns the label "LABEL" to the issue
+* `bot:label:LABEL` assigns the label "LABEL" to the issue
    * `:+1:` is a synonym for "label:reviewed"
-* `nolabel:LABEL` unassigns the label "LABEL" from the issue
+* `bot:nolabel:LABEL` unassigns the label "LABEL" from the issue
    * `:-1:` is a synonym for "nolabel:reviewed"
-* `milestone:MILESTONE` assigns the milestone "MILESTONE" to the issue
-* `nomilestone:` unassigns the currently-assigned milestone from the issue
-* `assign:USER` assigns the user USER to the issue.
-  * You can also use the form `assign:@USER`.
-  * You can also use the form `assign: @USER` (note the extra space!), which allows for Github auto-completion.
-* `unassign:` unassigns the currently-assigned user from the issue
+* `bot:milestone:MILESTONE` assigns the milestone "MILESTONE" to the issue
+* `bot:nomilestone:` unassigns the currently-assigned milestone from the issue
+* `bot:assign:USER` assigns the user USER to the issue.
+  * You can also use the form `bot:assign:@USER`.
+  * You can also use the form `bot:assign: @USER` (note the extra space!), which allows for Github auto-completion.
+* `bot:unassign:` unassigns the currently-assigned user from the issue
 
 # More detail
 
-* You can list multiple tokens in a single issue/PR/comment.  E.g., `label:bug label:documentation milestone:v1.8.5`
-* Except for the `assign: @USER` form, do not put whitespace between the colon and the following token (e.g., label, milestone, or user).
+* You can list multiple tokens in a single issue/PR/comment.  E.g., `bot:label:bug bot:label:documentation bot:milestone:v1.8.5`
+* Except for the `bot:assign: @USER` form, do not put whitespace between the colon and the following token (e.g., label, milestone, or user).
 * Tokens don't have to be on their own line, but they do have to be whitespace delimited (whitespace does include newlines and beginning/end of string).
-  * E.g., `Please assign label:foo.` will attempt to assign the label `foo.` (note the period), NOT the label `foo`
+  * E.g., `Please assign bot:label:foo.` will attempt to assign the label `foo.` (note the period), NOT the label `foo`
 * You can assign multiple labels to a single issue.
 * You can only assign a single milestone to an issue.
   * You can assign milestone X and then later assign milestone Y; OMPIBot is smart enough to unassign X before assigning Y.
@@ -62,5 +62,5 @@ Here's the tokens that OMPIBot recognizes:
   * Or if you specify a milestone that does not exist
   * Or if you specify a user that cannot be assigned to the issue
 * Label, milestone, and username matching is all case-insensitive
-  * E.g., "label:Reviewed" is equivalent to "label:reviewed" (regardless of whether the actual Github label is actually "reviewed", "Reviewed", or even "REVIEWED").
+  * E.g., "bot:label:Reviewed" is equivalent to "bot:label:reviewed" (regardless of whether the actual Github label is actually "reviewed", "Reviewed", or even "REVIEWED").
 * The OMPIBot typically reacts to each submission within a few seconds.  If more than 5 minutes goes by and the OMPIBot doesn't act, let @jsquyres and @ggouaillardet know.
